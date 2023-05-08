@@ -15,12 +15,13 @@ motion retargeting过程可分为以下几个阶段：
 以0018_Catwalk001.fbx动捕数据为例，将.fbx文件到出为.npy文件，.fbx源文件：
 暂时无法在飞书文档外展示此内容
 这里要注意对导入的root（默认为Hips）进行旋转变换，以获得正确的姿势：
-
-![](https://github.com/inspirai/MetalHead/blob/main/images/p1_1.png)
-
-![](https://github.com/inspirai/MetalHead/blob/main/images/p1_2.png)
+<p align="center">
+  <img width="33%" src="https://github.com/inspirai/MetalHead/blob/main/images/p1_1.png" />
+  <img width="33%" src="https://github.com/inspirai/MetalHead/blob/main/images/p1_2.png" />
+</p>
 
 另外，需要平移变换使得root的x-y坐标靠近原点，调整z坐标使得foot贴近地面。在显示界面上，按x键可暂停/播放动画，关键帧序号同时被打印出来，方便后续裁剪得到所需动捕片段。
+
 ## 2. 导出原模型和目标模型的T-pose
 在导出目标模型的T-pose时，对于原模型，我们需要导出skeleton_tree中的zero_pose，并将机器人姿态与位置设置到目标初始状态。
 对于目标模型，首先需要将SolidWorks导出的urdf文件转换为mjcf文件，这里用mujoco进行转换，mujoco的安装教程参考[mujoco安装](https://blog.csdn.net/jiangziben/article/details/124691995)。在原始的urdf文件中，需要添加<mujoco>标签，例子如下：
